@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moonlight Pharmacy | Buy & Sell Medicines</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <i class="fas fa-moon"></i>
+      <span>Moonlight<span class="pharma">Pharmacy</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Buy</a></li>
+      <li><a href="#sell">Sell</a></li>
+      <li><a href="#prescription">Upload Rx</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <i class="fas fa-search" id="searchIcon"></i>
+      <div class="cart-icon" id="cartIcon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <div class="user-menu" id="userMenu">
+        <i class="fas fa-user" id="userIcon"></i>
+        <div class="user-dropdown" id="userDropdown">
+          <div id="userInfo" class="user-info"></div>
+          <button id="logoutBtn" class="dropdown-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Auth Modals -->
+<!-- Login Modal -->
+<div class="auth-modal" id="loginModal">
+  <div class="auth-modal-content">
+    <div class="auth-header">
+      <h2><i class="fas fa-moon"></i> Welcome Back</h2>
+      <i class="fas fa-times close-auth" id="closeLogin"></i>
+    </div>
+    <form id="loginForm">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="loginEmail" placeholder="Email address" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn-primary auth-btn">Login</button>
+      <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="auth-modal" id="registerModal">
+  <div class="auth-modal-content">
+    <div class="auth-header">
+      <h2><i class="fas fa-moon"></i> Create Account</h2>
+      <i class="fas fa-times close-auth" id="closeRegister"></i>
+    </div>
+    <form id="registerForm">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="regName" placeholder="Full name" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="regEmail" placeholder="Email address" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="regPhone" placeholder="Phone number" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-check-circle"></i>
+        <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+      </div>
+      <button type="submit" class="btn-primary auth-btn">Register</button>
+      <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Search Bar -->
+<div class="search-bar" id="searchBar">
+  <div class="search-container">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search for medicines, vitamins, health products...">
+    <button id="closeSearch"><i class="fas fa-times"></i></button>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✨ Trusted Since 2024</div>
+    <h1>Your Health, <span class="gradient-text">Our Moonlight</span> Promise</h1>
+    <p>Quality medicines, expert care, and 24/7 service. Buy prescription drugs or sell your pharmacy products on our platform.</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn-primary"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+      <a href="#sell" class="btn-outline"><i class="fas fa-store"></i> Start Selling</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <i class="fas fa-hospital-user"></i>
+  </div>
+</section>
+
+<!-- Products Section (BUY) -->
+<section id="products" class="products-section">
+  <div class="section-header">
+    <h2><span class="gradient-text">💊 Buy Medicines</span></h2>
+    <p>Quality assured, FDA-approved products delivered to your doorstep</p>
+  </div>
+  <div class="category-filters">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="antibiotics">Antibiotics</button>
+    <button class="filter-btn" data-category="vitamins">Vitamins</button>
+    <button class="filter-btn" data-category="painkillers">Painkillers</button>
+    <button class="filter-btn" data-category="chronic">Chronic Care</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- Sell Section -->
+<section id="sell" class="sell-section">
+  <div class="section-header">
+    <h2><span class="gradient-text">🏪 Sell on Moonlight</span></h2>
+    <p>Join our marketplace and reach thousands of customers</p>
+  </div>
+  <div class="sell-container">
+    <div class="sell-info">
+      <div class="sell-feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Grow Your Business</h3>
+        <p>List your products and reach customers across the country</p>
+      </div>
+      <div class="sell-feature">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Secure Payments</h3>
+        <p>Get paid instantly via Mobile Money, Bank Transfer, or Card</p>
+      </div>
+      <div class="sell-feature">
+        <i class="fas fa-truck"></i>
+        <h3>Logistics Support</h3>
+        <p>We help with delivery and tracking</p>
+      </div>
+    </div>
+    <div class="sell-form-container" id="sellFormContainer">
+      <h3>List Your Medicine for Sale</h3>
+      <form id="sellForm">
+        <input type="text" id="medName" placeholder="Medicine Name" required>
+        <input type="text" id="medCategory" placeholder="Category (e.g., antibiotics, vitamins)" required>
+        <input type="number" id="medPrice" placeholder="Price (RWF)" required>
+        <input type="number" id="medStock" placeholder="Quantity in Stock" required>
+        <input type="text" id="medImage" placeholder="Image URL (emoji or icon name)">
+        <textarea id="medDesc" placeholder="Description (usage, dosage, etc.)" rows="3"></textarea>
+        <button type="submit" class="btn-primary"><i class="fas fa-plus-circle"></i> List Medicine</button>
+      </form>
+      <p id="sellMessage" class="sell-message"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Prescription Upload -->
+<section id="prescription" class="prescription-section">
+  <div class="prescription-container">
+    <i class="fas fa-file-prescription"></i>
+    <h2>Upload Prescription</h2>
+    <p>Need prescription medicines? Upload your doctor's prescription and we'll deliver within 2 hours</p>
+    <div class="upload-area" id="uploadArea">
+      <i class="fas fa-cloud-upload-alt"></i>
+      <p>Drag & drop or click to upload</p>
+      <input type="file" id="prescriptionFile" accept="image/*,.pdf" hidden>
+      <button class="btn-outline" id="uploadBtn">Choose File</button>
+    </div>
+    <div id="prescriptionPreview"></div>
+    <button id="submitPrescription" class="btn-primary" style="margin-top: 1rem;">Submit Prescription</button>
+    <p id="prescriptionMessage"></p>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+  <div class="about-container">
+    <div class="about-content">
+      <h2>About <span class="gradient-text">Moonlight Pharmacy</span></h2>
+      <p>Moonlight Pharmacy is Rwanda's leading online pharmacy platform, connecting patients with verified medicines and pharmacies. We ensure 100% authentic products, secure payments, and fast delivery.</p>
+      <div class="stats">
+        <div class="stat"><span class="number">10,000+</span><span>Happy Customers</span></div>
+        <div class="stat"><span class="number">500+</span><span>Medicines</span></div>
+        <div class="stat"><span class="number">50+</span><span>Partner Sellers</span></div>
+        <div class="stat"><span class="number">24/7</span><span>Support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="section-header">
+    <h2><span class="gradient-text">📞 Contact Us</span></h2>
+    <p>We're here to help 24/7</p>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info">
+      <div><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda - KG 123 St</div>
+      <div><i class="fas fa-phone"></i> +250 788 123 456</div>
+      <div><i class="fas fa-envelope"></i> care@moonlightpharmacy.rw</div>
+      <div><i class="fab fa-whatsapp"></i> +250 788 123 456 (WhatsApp)</div>
+    </div>
+    <form id="contactForm" class="contact-form">
+      <input type="text" placeholder="Your Name" id="contactName" required>
+      <input type="email" placeholder="Your Email" id="contactEmail" required>
+      <textarea placeholder="Your Message" rows="4" id="contactMsg" required></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+    <i class="fas fa-times" id="closeCart"></i>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total">
+    <span>Total:</span>
+    <span id="cartTotal">0 RWF</span>
+  </div>
+  <button class="btn-primary" id="checkoutBtn">Proceed to Payment</button>
+</div>
+
+<!-- Payment Modal -->
+<div class="payment-modal" id="paymentModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3><i class="fas fa-credit-card"></i> Complete Payment</h3>
+      <i class="fas fa-times" id="closeModal"></i>
+    </div>
+    <div class="modal-body">
+      <p class="payment-amount">Amount: <strong id="paymentAmount">0 RWF</strong></p>
+      <div class="payment-methods">
+        <div class="payment-method" data-method="mtn">
+          <i class="fas fa-mobile-alt"></i>
+          <span>MTN Mobile Money</span>
+        </div>
+        <div class="payment-method" data-method="airtel">
+          <i class="fas fa-mobile-alt"></i>
+          <span>Airtel Money</span>
+        </div>
+        <div class="payment-method" data-method="card">
+          <i class="fas fa-credit-card"></i>
+          <span>Credit/Debit Card</span>
+        </div>
+        <div class="payment-method" data-method="bank">
+          <i class="fas fa-university"></i>
+          <span>Bank Transfer</span>
+        </div>
+      </div>
+      <div id="paymentDetails" class="payment-details"></div>
+      <button id="confirmPayment" class="btn-primary" style="width:100%; margin-top:1rem;">Confirm Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3><i class="fas fa-moon"></i> Moonlight Pharmacy</h3>
+      <p>Your trusted health partner</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="#products">Buy Medicines</a>
+      <a href="#sell">Sell on Moonlight</a>
+      <a href="#prescription">Upload Prescription</a>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-linkedin"></i>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Moonlight Pharmacy. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
